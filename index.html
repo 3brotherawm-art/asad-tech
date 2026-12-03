@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
 <title>Asad Tech — Technology for Everyone</title>
 <meta name="description" content="Asad Tech is a technology company founded by Muhammad Asad in Pakistan. We build useful software and digital products — Asad Tools, AuraBill, Tech AI Assistant and AuraGallery." />
 <meta name="keywords" content="Asad Tech, Asad Tools, AuraBill, Tech AI Assistant, AuraGallery, Muhammad Asad, software company Pakistan" />
@@ -51,15 +51,16 @@
     --cream-deep:#EDE7D6;
     --gold:#C9A24B;
     --gold-soft:#E4C87F;
-    --bg:#FFFFFF;
-    --bg-soft:#F5F7FA;
+    --bg:#FBF9F3;
+    --bg-soft:#F4F0E4;
     --surface:#FFFFFF;
     --ink:#14202E;
     --ink-soft:#45566B;
-    --line:#DCE3EC;
+    --line:#E4DCC8;
     --header-bg:rgba(244,240,228,.96);
     --wa:#1FA855;
     --wa-dark:#178A44;
+    --font-display:"Plus Jakarta Sans","Inter",system-ui,sans-serif;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -84,6 +85,7 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
+  h1,h2,h3,.brand,.ticket,.service-num{font-family:var(--font-display)}
   img,svg{display:block}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
@@ -280,6 +282,29 @@
   .door-scene.open .door-handle{transform:perspective(1100px) rotateY(-68deg)}
   .door-scene.open .door-glow{opacity:1}
   .door-hint{margin-top:18px;color:#9FB2C8;font-size:15px}
+  .door-products{
+    position:absolute;inset:10px;z-index:1;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    padding:26px 16px;align-content:center;
+  }
+  .door-product{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    background:rgba(15,42,74,.93);border:1px solid rgba(255,255,255,.28);
+    border-radius:16px;padding:18px 8px;text-decoration:none;color:#fff;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .door-product:hover,.door-product:focus-visible{background:rgba(15,42,74,1);transform:translateY(-2px);outline:none}
+  .door-product .p-icon{
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:#F4F0E4;color:#0F2A4A;
+    font-family:var(--font-display);font-weight:800;font-size:24px;
+  }
+  .door-product .p-icon img{width:34px;height:34px}
+  .door-product .p-icon.gold{background:#C9A24B;color:#fff}
+  .door-product .p-icon.navy{background:#0F2A4A;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .door-product .p-name{font-weight:700;font-size:15px;line-height:1.25;text-align:center}
+  .door-product .p-open{font-size:12px;color:#FFD98A;font-weight:600}
   .service-list{display:flex;flex-direction:column}
   .service-item{
     display:flex;gap:20px;align-items:flex-start;
@@ -506,18 +531,41 @@
       <div class="services-grid">
         <div class="door-wrap reveal">
           <div class="door-scene" id="doorScene" role="button" tabindex="0" aria-label="Open the door">
-            <div class="door-frame"><div class="door-glow"></div></div>
+            <div class="door-frame"><div class="door-glow"></div>
+              <div class="door-products">
+                <a class="door-product" href="https://asadtoolbyasadtech.vercel.app/" target="_blank" rel="noopener" aria-label="Open Asad Tools">
+                  <span class="p-icon"><img src="logo-mark-navy.png" alt="" /></span>
+                  <span class="p-name">Asad Tools</span>
+                  <span class="p-open">Open &nearr;</span>
+                </a>
+                <a class="door-product" href="https://aurabill.vercel.app/" target="_blank" rel="noopener" aria-label="Open AuraBill">
+                  <span class="p-icon gold">B</span>
+                  <span class="p-name">AuraBill</span>
+                  <span class="p-open">Open &nearr;</span>
+                </a>
+                <a class="door-product" href="https://techaiassistant.vercel.app/" target="_blank" rel="noopener" aria-label="Open Tech AI Assistant">
+                  <span class="p-icon navy">AI</span>
+                  <span class="p-name">Tech AI Assistant</span>
+                  <span class="p-open">Open &nearr;</span>
+                </a>
+                <a class="door-product" href="https://auragallerybyasadtech.vercel.app/" target="_blank" rel="noopener" aria-label="Open AuraGallery">
+                  <span class="p-icon gold">G</span>
+                  <span class="p-name">AuraGallery</span>
+                  <span class="p-open">Open &nearr;</span>
+                </a>
+              </div>
+            </div>
             <div class="door-panel"></div>
             <div class="door-handle"></div>
           </div>
-          <p class="door-hint">Click to open</p>
+          <p class="door-hint">Click to open &mdash; products inside</p>
         </div>
         <div class="service-list reveal">
           <a class="service-item" href="https://asadtoolbyasadtech.vercel.app/" target="_blank" rel="noopener">
             <span class="service-num">01</span>
             <span>
               <h3>Asad Tools</h3>
-              <p>Digital Store, website packages from Rs 5,000</p>
+              <p>Digital Store &mdash; Basic Rs 5,000 &middot; Business Rs 7,000 &middot; Premium Rs 15,000</p>
             </span>
             <span class="go" aria-hidden="true">&#8599;</span>
           </a>
@@ -1074,6 +1122,10 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDoor(); }
     });
   }
+  // Product tiles inside the door open their site — don't toggle the door
+  document.querySelectorAll('.door-product').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+  });
   // Scroll reveal
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
