@@ -278,6 +278,18 @@
   .btn-wa{background:var(--wa);color:#fff}
   .btn-wa:hover{background:var(--wa-dark)}
 
+  /* ---------- Play Game ---------- */
+  .game-row{
+    display:flex;align-items:center;gap:28px;flex-wrap:wrap;
+    background:var(--navy);border:1px solid #2A4767;
+    border-radius:10px;padding:32px 36px;
+  }
+  .game-row .g-text{flex:1;min-width:240px}
+  .game-row .g-text h3{margin:0 0 6px;font-size:21px;font-weight:800;letter-spacing:-.02em;color:#fff}
+  .game-row .g-text p{margin:0;color:#C7D3E2;font-size:16px}
+  .game-row .btn{background:#fff;color:var(--navy)}
+  .game-row .btn:hover{background:#E8EEF5;color:var(--navy)}
+
   /* ---------- Footer ---------- */
   footer{
     background:var(--navy-deep);color:#9FB2C8;
@@ -312,6 +324,7 @@
     .btn{width:100%;justify-content:center}
     .hero-actions .btn{width:auto}
     .contact-row .btn{width:100%}
+    .game-row .btn{width:100%}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -387,6 +400,7 @@
       <a href="#about">About Us</a>
       <a href="#news">News</a>
       <a href="#contact">Contact</a>
+      <a href="#play-game">Play Game</a>
       <a class="nav-cta" href="https://wa.me/923039929254" target="_blank" rel="noopener">WhatsApp Us</a>
     </nav>
   </div>
@@ -546,6 +560,24 @@
             Follow WhatsApp Channel
           </a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Play Game -->
+  <section id="play-game">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="rule"></div>
+        <h2>Play Game</h2>
+        <p>Play Asad Tech's own game — Chai Dhaba. Run your own dhaba, serve customers chai and snacks, and earn coins.</p>
+      </div>
+      <div class="game-row">
+        <div class="g-text">
+          <h3>Chai Dhaba</h3>
+          <p>Asad Tech's own game, only on this website. Serve chai, earn coins, unlock levels.</p>
+        </div>
+        <a class="btn" href="https://muse.ai/s/asad-tech-game-box-2-xql6xq41f8xpky/uLQns7uuHZV-XAGtPQYevYWwwXEnKhqga4LTCBzSBcA" target="_blank" rel="noopener">Play Now</a>
       </div>
     </div>
   </section>
