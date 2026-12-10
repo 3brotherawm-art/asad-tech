@@ -424,6 +424,38 @@
     .reveal{opacity:1;transform:none;clip-path:none}
     .scrub .ch{color:#fff}
   }
+
+/* typing + support animation — style waisa hi, sirf wording type hoti hai */
+.type-caret{display:inline-block;width:.09em;height:1em;margin-left:.06em;background:currentColor;vertical-align:-.12em;animation:caretBlink .8s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.hero h1.typing .line>span{animation:none!important;transform:none!important}
+.hero-copy.typing{animation:none!important;opacity:1!important}
+.scrub.typing .ch{color:transparent!important}
+.scrub.typing .ch.on{color:inherit!important}
+.support-wrap{padding:20px 0 30px}
+.support-chat{max-width:720px;margin:34px auto 0;padding:0 24px 90px}
+.support-card{border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.04);box-shadow:0 30px 70px rgba(0,0,0,.24);overflow:hidden;text-align:left}
+.support-head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.1)}
+.support-head img{width:40px;height:40px;border-radius:10px;flex:none}
+.support-head .nm{font-weight:700;font-size:17px;line-height:1.2}
+.support-head .st{font-size:13px;color:#7ee2a8;display:flex;align-items:center;gap:6px}
+.support-head .dot{width:8px;height:8px;border-radius:50%;background:#25d366;display:inline-block}
+.support-head .fast{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8f92ff}
+.support-body{padding:22px 18px;display:flex;flex-direction:column;gap:12px;min-height:238px}
+.bubble{max-width:82%;padding:12px 16px;border-radius:16px;font-size:16.5px;line-height:1.5;opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+.bubble.show{opacity:1;transform:none}
+.bubble.user{align-self:flex-end;background:#2626e4;color:#fff;border-bottom-right-radius:6px}
+.bubble.support{align-self:flex-start;background:rgba(255,255,255,.09);color:#fff;border-bottom-left-radius:6px}
+.bubble.typing-dots{display:inline-flex;gap:5px;padding:14px 16px}
+.bubble.typing-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);animation:dotBounce 1s infinite}
+.bubble.typing-dots i:nth-child(2){animation-delay:.15s}
+.bubble.typing-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dotBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.support-foot{padding:0 20px 18px;font-size:14px;color:rgba(255,255,255,.65);text-align:center}
+.support-foot b{color:#fff}
+@media print{.scrub.typing .ch,.scrub.typing .ch.on{color:inherit!important}.type-caret{display:none}}
+@media (prefers-reduced-motion:reduce){.type-caret{display:none}.bubble{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -528,6 +560,31 @@
   <section class="statement">
     <div class="wrap">
       <p class="scrub">Asad Tech is a technology company based in Pakistan. We build software for shops and people — billing, websites, AI chat, and cloud storage.</p>
+    </div>
+  </section>
+
+
+  <!-- SUPPORT CHAT ANIMATION -->
+  <section class="support-wrap" id="support">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="scrub">Fast reply. Fast support.</h2>
+        <p class="scrub">Asad Tech Support ko message karo — foran jawab, foran kaam.</p>
+      </div>
+      <div class="support-chat">
+        <div class="support-card">
+          <div class="support-head">
+            <img src="logo-mark-navy.png" alt="Asad Tech Support" />
+            <div>
+              <div class="nm">Asad Tech Support</div>
+              <div class="st"><span class="dot"></span>Online</div>
+            </div>
+            <span class="fast">Fast reply</span>
+          </div>
+          <div class="support-body" id="supportBody"></div>
+          <div class="support-foot">WhatsApp par message karo — <b>foran jawab mile ga.</b></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -982,6 +1039,7 @@
   });
 
   function paint(el, p){
+    if (el._typed) return;
     var bucket = Math.round(p * 200);
     if (bucket === el._last) return;
     el._last = bucket;
@@ -1034,6 +1092,160 @@
       ty = (ev.clientY - r.top) / r.height - 0.5;
       if (!raf) raf = requestAnimationFrame(loop);
     });
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return;
+
+  /* ---- typing: hero heading + hero copy, web khulte hi ---- */
+  var caret = document.createElement("span");
+  caret.className = "type-caret";
+  caret.setAttribute("aria-hidden", "true");
+
+  function typeInto(el, text, speed, done){
+    el.textContent = "";
+    var i = 0;
+    el.appendChild(caret);
+    var timer = setInterval(function(){
+      if (i >= text.length){
+        clearInterval(timer);
+        if (caret.parentNode) caret.parentNode.removeChild(caret);
+        if (done) done();
+        return;
+      }
+      caret.insertAdjacentText("beforebegin", text[i]);
+      i++;
+    }, speed);
+  }
+
+  var h1 = document.querySelector(".hero h1");
+  var lineSpans = Array.prototype.slice.call(
+    document.querySelectorAll(".hero h1 .line>span"));
+  var heroCopy = document.querySelector(".hero-copy");
+  var heroCopyText = heroCopy ? heroCopy.textContent.trim().replace(/\s+/g, " ") : "";
+  var intro = document.querySelector(".intro");
+  var introHidden = !intro || getComputedStyle(intro).display === "none";
+  var startDelay = introHidden ? 350 : 1500;
+
+  function typeCopy(){
+    if (!heroCopy) return;
+    heroCopy.classList.add("typing");
+    typeInto(heroCopy, heroCopyText, 13, null);
+  }
+  function typeHero(){
+    if (!h1 || lineSpans.length < 2){ typeCopy(); return; }
+    h1.classList.add("typing");
+    var t1 = lineSpans[0].textContent;
+    var t2 = lineSpans[1].textContent;
+    typeInto(lineSpans[0], t1, 48, function(){
+      typeInto(lineSpans[1], t2, 48, function(){
+        setTimeout(typeCopy, 350);
+      });
+    });
+  }
+  setTimeout(typeHero, startDelay);
+
+  /* ---- typing: baaki saari wording, nazar aate hi ---- */
+  var scrubEls = Array.prototype.slice.call(document.querySelectorAll(".scrub"));
+  scrubEls.forEach(function(el){
+    el._typed = true;
+    el.classList.add("typing");
+  });
+  function typeScrub(el){
+    if (el._done) return;
+    el._done = true;
+    var chars = Array.prototype.slice.call(el.querySelectorAll(".ch"));
+    var i = 0;
+    var timer = setInterval(function(){
+      if (i >= chars.length){ clearInterval(timer); return; }
+      chars[i].classList.add("on");
+      i++;
+    }, 11);
+  }
+  if ("IntersectionObserver" in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ typeScrub(en.target); so.unobserve(en.target); }
+      });
+    }, {threshold: 0.25});
+    scrubEls.forEach(function(el){ so.observe(el); });
+  } else {
+    scrubEls.forEach(typeScrub);
+  }
+
+  /* ---- support chat animation: user msg karta hai, support reply karta hai ---- */
+  var supportBody = document.getElementById("supportBody");
+  var chatData = [
+    {who: "user", text: "Salam, mujhe apni dukaan ki website chahiye."},
+    {who: "support", text: "Walaikum Salam! Zaroor, hum aapki website bana denge."},
+    {who: "user", text: "Kitni der lage gi?"},
+    {who: "support", text: "Check karein, aapka kaam ho gaya hai."}
+  ];
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function showEl(el){
+    (function(target){
+      requestAnimationFrame(function(){ target.classList.add("show"); });
+    })(el);
+  }
+  function bubbleEl(who, text){
+    var d = document.createElement("div");
+    d.className = "bubble " + who;
+    d.textContent = text;
+    return d;
+  }
+  function dotsEl(){
+    var d = document.createElement("div");
+    d.className = "bubble support typing-dots";
+    d.innerHTML = "<i></i><i></i><i></i>";
+    return d;
+  }
+  function renderAll(){
+    supportBody.innerHTML = "";
+    chatData.forEach(function(m){
+      var b = bubbleEl(m.who, m.text);
+      b.classList.add("show");
+      supportBody.appendChild(b);
+    });
+  }
+  async function playChat(){
+    while (true){
+      supportBody.innerHTML = "";
+      for (var i = 0; i < chatData.length; i++){
+        var m = chatData[i];
+        if (m.who === "support"){
+          var dots = dotsEl();
+          supportBody.appendChild(dots);
+          showEl(dots);
+          await sleep(850);
+          if (dots.parentNode) supportBody.removeChild(dots);
+        } else {
+          await sleep(500);
+        }
+        var b = bubbleEl(m.who, m.text);
+        supportBody.appendChild(b);
+        showEl(b);
+        await sleep(m.who === "support" ? 900 : 500);
+      }
+      await sleep(3600);
+      var kids = Array.prototype.slice.call(supportBody.children);
+      kids.forEach(function(k){ k.classList.remove("show"); });
+      await sleep(450);
+    }
+  }
+  var supportSec = document.getElementById("support");
+  if (supportSec && "IntersectionObserver" in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ playChat(); co.disconnect(); }
+      });
+    }, {threshold: 0.2});
+    co.observe(supportSec);
+  } else {
+    renderAll();
   }
 })();
 </script>
