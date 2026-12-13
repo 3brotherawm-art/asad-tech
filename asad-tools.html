@@ -20,7 +20,7 @@
   /* Design taken from the live Asad Tech website (asad-tech-live-push/index.html):
      same colours, type, blobs, pills, header, footer and animations. */
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{
     margin:0;background:#212121;color:#fff;
     font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -106,7 +106,7 @@
   .product-tabs{display:none}
   @media (max-width:760px){
     .product-tabs{
-      display:flex;gap:8px;padding:2px 16px 16px;
+      display:flex;gap:8px;padding:2px 16px 16px;width:100%;max-width:100%;
     }
     .product-tabs a{
       flex:1;min-width:0;min-height:48px;
