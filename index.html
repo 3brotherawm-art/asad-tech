@@ -456,6 +456,27 @@
 @media print{.scrub.typing .ch,.scrub.typing .ch.on{color:inherit!important}.type-caret{display:none}}
 @media (prefers-reduced-motion:reduce){.type-caret{display:none}.bubble{opacity:1;transform:none}}
 
+/* Homepage product tabs — same visible phone navigation as the product pages. */
+.product-tabs{display:none}
+@media (max-width:760px){
+  .nav{padding-top:20px;padding-bottom:14px}
+  header.scrolled .nav{padding-top:14px;padding-bottom:10px}
+  .product-tabs{display:flex;gap:8px;padding:2px 16px 16px}
+  .product-tabs a{
+    flex:1;min-width:0;min-height:48px;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    padding:10px 6px;border:1px solid rgba(255,255,255,.45);border-radius:99px;
+    background:rgba(18,18,62,.55);color:rgba(255,255,255,.88);
+    font-size:14.5px;font-weight:600;letter-spacing:.01em;line-height:1.15;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:background .3s,border-color .3s,color .3s;
+  }
+  .product-tabs a:hover,.product-tabs a:focus-visible{background:#2626e4;border-color:#2626e4;color:#fff}
+  .hero-inner{padding-top:186px}
+  section[id]{scroll-margin-top:196px}
+  .mobile-menu{padding-top:168px}
+}
+
 </style>
 </head>
 <body>
@@ -486,6 +507,11 @@
       <span></span><span></span><span></span>
     </button>
   </div>
+  <nav class="product-tabs" aria-label="Product pages">
+    <a href="aurabill.html">AuraBill</a>
+    <a href="auragallery.html">AuraGallery</a>
+    <a href="asad-tools.html">Asad Tools</a>
+  </nav>
 </header>
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
   <a href="#about">About</a>
