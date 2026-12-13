@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="News and updates from Asad Tech — our website, AuraBill, AuraGallery and Asad Tools, in plain words." />
+<meta name="theme-color" content="#212121" />
+<link rel="icon" href="logo-mark-navy.png" />
+<link rel="canonical" href="https://asadtech.vercel.app/news.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="News &amp; Updates — Asad Tech" />
+<meta property="og:description" content="News and updates from Asad Tech — our website, AuraBill, AuraGallery and Asad Tools, in plain words." />
+<meta property="og:url" content="https://asadtech.vercel.app/news.html" />
+<title>News &amp; Updates — Asad Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,600;1,6..72,700&display=swap" rel="stylesheet">
+<style>
+  /* Design taken from the live Asad Tech website (asad-tech-live-push/index.html):
+     same colours, type, blobs, pills, header, footer and animations. */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{
+    margin:0;background:#212121;color:#fff;
+    font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-weight:400;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-anchor:none;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:#2626e4;color:#fff}
+  :focus-visible{outline:2px solid #8f92ff;outline-offset:3px;border-radius:2px}
+  h1,h2,h3{text-wrap:balance}
+  p{text-wrap:pretty}
+  button{font:inherit}
+  img{display:block;max-width:100%}
+  .wrap{padding-left:clamp(20px,10.5vw,220px);padding-right:clamp(20px,10.5vw,220px)}
+
+  /* ---------- intro (same as live) ---------- */
+  .intro{
+    position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    background:
+      radial-gradient(circle at 50% 42%,rgba(38,38,228,.3),transparent 36%),
+      radial-gradient(ellipse 90% 58% at 50% 114%,#2626e4 0 34%,transparent 35%),
+      radial-gradient(ellipse 95% 62% at 50% 126%,#1c1c96 0 46%,transparent 47%),
+      radial-gradient(ellipse 105% 70% at 50% 136%,#14145c 0 58%,transparent 59%),
+      #212121;
+    animation:introExit .58s cubic-bezier(.76,0,.24,1) .78s forwards;
+  }
+  .intro-inner{padding:24px;animation:introIn .62s cubic-bezier(.19,.7,.22,1) both}
+  .intro-logo img{display:block;height:84px;width:84px;border-radius:18px;margin:0 auto}
+  .intro-trust{
+    display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:10px 17px;
+    border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(18,18,62,.36);
+    font-size:15px;font-weight:600;letter-spacing:.015em;
+  }
+  .intro-trust svg{width:19px;height:19px;flex:none}
+  .intro-line{width:min(280px,58vw);height:2px;margin:28px auto 0;background:rgba(255,255,255,.18);overflow:hidden;border-radius:99px}
+  .intro-line span{display:block;height:100%;background:#8f92ff;transform-origin:left;animation:introLine .72s cubic-bezier(.19,.7,.22,1) both}
+  @keyframes introIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes introLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes introExit{to{transform:translateY(-101%);visibility:hidden}}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .45s ease}
+  header.scrolled{background:rgba(33,33,33,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.09),0 18px 44px rgba(0,0,0,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:56px;padding-bottom:26px;transition:padding .4s ease}
+  header.scrolled .nav{padding-top:22px;padding-bottom:18px}
+  .logo{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:700;font-size:29px;letter-spacing:0;white-space:nowrap;padding:6px 0;color:#fff;display:inline-flex;align-items:center;gap:10px}
+  .logo img{display:block;height:36px;width:36px;border-radius:8px}
+  .logo span{color:#6a6aff}
+  .foot .logo img{height:30px;width:30px}
+  nav.links{display:flex;gap:clamp(20px,1.9vw,38px);font-size:18.5px}
+  nav.links a{color:rgba(255,255,255,.82);padding:10px 2px;transition:color .25s;position:relative}
+  nav.links a::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:1px;background:#8f92ff;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.19,.7,.22,1)}
+  nav.links a:hover::after,nav.links a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+  nav.links a:hover,nav.links a:focus-visible{color:#fff}
+  nav.links a.active{color:#fff}
+  nav.links a.active::after{transform:scaleX(1);transform-origin:left}
+  .nav-cta{
+    flex:none;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:11px 22px;
+    border:1px solid rgba(255,255,255,.42);border-radius:99px;font-size:16px;font-weight:500;
+    transition:border-color .3s,background .3s;
+  }
+  .nav-cta::after{content:"\2192";font-size:15px;transition:transform .3s cubic-bezier(.19,.7,.22,1)}
+  .nav-cta:hover,.nav-cta:focus-visible{background:#2626e4;border-color:#2626e4}
+  .nav-cta:hover::after,.nav-cta:focus-visible::after{transform:translateX(3px)}
+  .burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;padding:10px}
+  .burger span{display:block;height:2px;background:#fff;margin:6px 0}
+  .mobile-menu{display:none}
+
+  /* Keep all three product tabs visible on phones */
+  .product-tabs{display:none}
+  @media (max-width:760px){
+    .product-tabs{
+      display:flex;gap:8px;padding:2px 16px 16px;width:100%;max-width:100%;
+    }
+    .product-tabs a{
+      flex:1;min-width:0;min-height:48px;
+      display:inline-flex;align-items:center;justify-content:center;text-align:center;
+      padding:10px 6px;border:1px solid rgba(255,255,255,.45);border-radius:99px;
+      background:rgba(18,18,62,.55);color:rgba(255,255,255,.88);
+      font-size:14.5px;font-weight:600;letter-spacing:.01em;line-height:1.15;
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      transition:background .3s,border-color .3s,color .3s;
+    }
+    .product-tabs a.active{background:#fff;border-color:#fff;color:#16165e}
+  }
+
+  /* ---------- pages ---------- */
+  .page{display:block}
+  .page.on{display:block}
+  section[id]{scroll-margin-top:196px}
+  @media (max-width:760px){section[id]{scroll-margin-top:240px}}
+
+  /* ---------- hero : bade gol neelay blob, live site jaisay ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#212121}
+  .blobs{position:absolute;inset:0;pointer-events:none}
+  .blobs svg{width:100%;height:100%;display:block}
+  .blob{will-change:transform}
+  .b1{animation:drift 22s ease-in-out infinite alternate}
+  .b2{animation:drift 29s ease-in-out infinite alternate-reverse}
+  .b3{animation:drift 36s ease-in-out infinite alternate}
+  .b4{animation:drift 44s ease-in-out infinite alternate-reverse}
+  .b5{animation:drift 52s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
+  .hero-inner{position:relative;z-index:2;text-align:center;padding:252px 20px 148px;max-width:1100px;width:100%}
+  .hero h1{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.16;font-size:clamp(46px,6.15vw,118px)}
+  .hero h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+  .hero h1 .line>span{display:inline-block;transform:translateY(112%);animation:rise 1.15s cubic-bezier(.19,.7,.22,1) .58s forwards}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero h1.typing .line>span{animation:none!important;transform:none!important}
+  .type-caret{display:inline-block;width:.09em;height:1em;margin-left:.06em;background:currentColor;vertical-align:-.12em;animation:caretBlink .8s steps(1) infinite}
+  @keyframes caretBlink{50%{opacity:0}}
+  .hero-copy{
+    max-width:720px;margin:34px auto 0;font-size:clamp(18px,1.45vw,22px);line-height:1.55;
+    color:rgba(255,255,255,.86);opacity:0;animation:fadeIn 1s ease 1s forwards;min-height:2.6em;
+  }
+  .hero-copy.typing{animation:none!important;opacity:1!important}
+  .hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:38px;animation:fadeIn 1s ease .2s both}
+  .hero-actions .pill{width:auto;min-width:224px;border-color:rgba(255,255,255,.46);background:rgba(18,18,62,.22)}
+  .hero-meta{position:absolute;left:0;right:0;bottom:36px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+  .hero-meta a{display:inline-flex;align-items:center;gap:9px;padding:10px 2px;color:rgba(255,255,255,.78);transition:color .25s}
+  .hero-meta a:hover{color:#fff}
+  .hero-meta .arr{display:inline-block;animation:nudge 2.2s ease-in-out infinite}
+  @keyframes fadeIn{to{opacity:1}}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  .trust-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+  .trust-badge{
+    display:inline-flex;align-items:center;gap:10px;padding:10px 17px;
+    border:1px solid rgba(255,255,255,.34);border-radius:99px;background:rgba(18,18,62,.34);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    font-size:15px;font-weight:600;letter-spacing:.015em;color:#fff;
+    opacity:0;animation:fadeIn .8s ease .48s forwards;
+  }
+  .trust-badge svg{width:19px;height:19px;flex:none}
+  .trust-badge .shield{width:27px;height:27px;border-radius:50%;background:#2626e4;color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .quran-badge{
+    display:inline-flex;align-items:center;gap:11px;padding:12px 20px;
+    background:#ffffff;color:#16165e;border:1px solid #ffffff;border-radius:99px;
+    font-size:14px;font-weight:700;letter-spacing:.06em;line-height:1;text-transform:uppercase;
+    opacity:0;animation:fadeIn .8s ease .48s forwards;
+  }
+  .quran-badge .ar{font-family:"Amiri",serif;font-size:21px;font-weight:700;letter-spacing:0;line-height:1.9;text-transform:none}
+  .hashtag-badge{
+    display:inline-flex;align-items:center;gap:8px;min-height:49px;padding:10px 20px;
+    background:#2626e4;color:#ffffff;border:1px solid #2626e4;border-radius:99px;
+    font-size:14px;font-weight:700;letter-spacing:.08em;line-height:1;text-transform:uppercase;
+    opacity:0;animation:fadeIn .8s ease .48s forwards;
+  }
+  .hashtag-badge svg{width:16px;height:16px;flex:none}
+
+  /* harf-harf roshan honay wala text (statement) */
+  .scrub .ch{color:#555}
+  .scrub .w{display:inline-block;white-space:nowrap}
+
+  /* ---------- statement ---------- */
+  .statement{padding:clamp(90px,16vh,180px) 0 clamp(70px,12vh,140px)}
+  .statement p{margin:0 0 0 clamp(0px,6.5vw,130px);max-width:880px;font-size:clamp(28px,2.55vw,49px);line-height:1.38}
+
+  /* ---------- section head + pill ---------- */
+  .head{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:clamp(80px,14vh,150px) 0 clamp(48px,7vh,80px);border-top:1px solid rgba(255,255,255,.1)}
+  .head h2{margin:0;font-size:clamp(34px,3vw,54px);font-weight:400;line-height:1.18;letter-spacing:-.018em;max-width:760px}
+  .head .sub{margin:0;font-size:17.5px;line-height:1.6;color:#b3b3b3;max-width:420px}
+  .pill{
+    flex:none;width:clamp(250px,18vw,345px);min-height:64px;
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    padding:16px 30px;border:1px solid #5c5c5c;border-radius:99px;font-size:17.5px;font-weight:500;letter-spacing:.01em;gap:11px;
+    position:relative;overflow:hidden;isolation:isolate;transition:border-color .35s,color .35s;
+  }
+  .pill::before{content:"";position:absolute;inset:0;background:#2626e4;border-radius:inherit;transform:translateY(102%);transition:transform .45s cubic-bezier(.19,.7,.22,1);z-index:-1}
+  .pill:hover::before,.pill:focus-visible::before{transform:translateY(0)}
+  .pill:hover,.pill:focus-visible{border-color:#2626e4}
+  .pill::after{content:"\2192";font-size:16px;line-height:1;transition:transform .35s cubic-bezier(.19,.7,.22,1)}
+  .pill:hover::after,.pill:focus-visible::after{transform:translateX(4px)}
+  .pill.primary{background:#2626e4;border-color:#2626e4;color:#fff}
+  .pill.primary::before{background:#fff}
+  .pill.primary:hover,.pill.primary:focus-visible{border-color:#fff;color:#16165e}
+
+  .reveal{
+    opacity:.38;transform:translateY(38px) scale(.985);
+    transition:opacity .95s ease,transform 1.05s cubic-bezier(.19,.7,.22,1);
+    will-change:opacity,transform;
+  }
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- features : live site ke numbered rows jaisay ---------- */
+  .features{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,120px)}
+  .feature{padding:clamp(30px,4.5vh,46px) 0;border-top:1px solid rgba(255,255,255,.09)}
+  .feature h3{margin:0 0 14px;font-size:clamp(24px,1.8vw,34px);font-weight:400;line-height:1.25}
+  .feature h3[data-index]::before{
+    content:attr(data-index);display:inline-block;margin-right:16px;vertical-align:.42em;
+    color:#8f92ff;font-size:14px;font-weight:600;letter-spacing:.12em;
+  }
+  .feature p{margin:0;font-size:17px;line-height:1.62;color:#b3b3b3;max-width:560px}
+
+  /* ---------- pricing ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,28px)}
+  .plans.many{grid-template-columns:repeat(4,1fr)}
+  .plan{
+    border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:30px 28px;
+    display:flex;flex-direction:column;background:rgba(255,255,255,.02);
+    transition:border-color .35s,background .35s;
+  }
+  .plan:hover{border-color:rgba(143,146,255,.55);background:rgba(38,38,228,.08)}
+  .plan.hot{background:#2626e4;border-color:#2626e4}
+  .plan.hot:hover{background:#2121c2}
+  .plan .tags{margin:0;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:#9a9a9a}
+  .plan.hot .tags{color:rgba(255,255,255,.78)}
+  .plan h3{margin:16px 0 6px;font-size:clamp(26px,1.9vw,36px);font-weight:400;line-height:1.15}
+  .plan .amount{margin:14px 0 0;font-size:clamp(30px,2.2vw,42px);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .plan .per{margin:6px 0 0;font-size:15px;color:#9a9a9a}
+  .plan.hot .per{color:rgba(255,255,255,.8)}
+  .plan ul{margin:20px 0 0;padding:0;list-style:none}
+  .plan li{font-size:15.5px;line-height:1.55;color:#b3b3b3;padding:5px 0 5px 20px;position:relative}
+  .plan li::before{content:"";position:absolute;left:0;top:14px;width:9px;height:1px;background:#6f6f6f}
+  .plan.hot li{color:rgba(255,255,255,.88)}
+  .plan.hot li::before{background:rgba(255,255,255,.6)}
+  .plan .badge-line{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;font-weight:600;color:#c2c4ff}
+  .plan .badge-line svg{width:17px;height:17px;flex:none}
+  .plans-note{margin:34px 0 0;font-size:17px;line-height:1.65;color:#b3b3b3;max-width:820px}
+  .plans-note b{color:#fff;font-weight:600}
+
+  /* ---------- how to start ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,3.4vw,64px)}
+  .step h3::before{content:"";display:block;width:30px;height:2px;background:#2626e4;margin-bottom:24px}
+  .step h3{margin:0 0 18px;font-size:clamp(26px,1.9vw,36px);font-weight:400;line-height:1.2}
+  .step p{margin:0;font-size:17px;line-height:1.62;color:#b3b3b3;max-width:400px}
+  .step p b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+  .start-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:52px}
+  .start-actions .pill{width:auto;min-width:238px}
+  .contact-meta{margin:28px 0 0;font-size:15px;color:#9a9a9a;letter-spacing:.02em}
+  .contact-meta b{color:#d6d6d6;font-weight:500;font-variant-numeric:tabular-nums}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:920px}
+  .faq details{border-top:1px solid rgba(255,255,255,.09)}
+  .faq details:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
+  .faq summary{
+    list-style:none;cursor:pointer;min-height:56px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    padding:22px 2px;font-size:clamp(20px,1.6vw,27px);font-weight:400;line-height:1.35;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;width:34px;height:34px;border:1px solid #5c5c5c;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:#8f92ff;transition:transform .4s cubic-bezier(.19,.7,.22,1),background .3s,border-color .3s}
+  .faq details[open] summary .plus{transform:rotate(45deg);background:#2626e4;border-color:#2626e4;color:#fff}
+  .faq .answer{margin:0;padding:0 58px 28px 2px;font-size:17.5px;line-height:1.65;color:#b3b3b3;max-width:780px}
+  .faq .answer b{color:#fff;font-weight:600}
+
+  /* ---------- more products ---------- */
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2vw,28px);padding-bottom:clamp(80px,12vh,140px)}
+  .more-card{
+    border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:34px 32px;display:block;
+    background:rgba(255,255,255,.02);transition:border-color .35s,background .35s;
+  }
+  .more-card:hover,.more-card:focus-visible{border-color:rgba(143,146,255,.55);background:rgba(38,38,228,.1)}
+  .more-card .tags{margin:0;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:#9a9a9a}
+  .more-card .tags i{font-style:normal;margin:0 7px}
+  .more-card h3{margin:18px 0 10px;font-size:clamp(30px,2.4vw,44px);font-weight:400}
+  .more-card p{margin:0;font-size:17px;line-height:1.62;color:#b3b3b3;max-width:520px}
+  .more-card .go{margin:26px 0 0;font-size:16px;font-weight:500;color:#9a9cff;transition:transform .35s cubic-bezier(.19,.7,.22,1),color .25s}
+  .more-card:hover .go,.more-card:focus-visible .go{transform:translateX(4px);color:#c2c4ff}
+
+  /* ---------- footer (live jaisa) ---------- */
+  footer{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .socials{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-top:52px;padding-bottom:52px;border-top:1px solid rgba(255,255,255,.09)}
+  .socials>p{margin:0;font-size:clamp(22px,1.9vw,32px);line-height:1.35;max-width:460px}
+  .social-links{display:flex;gap:16px;flex-wrap:wrap}
+  .social-link{
+    display:inline-flex;align-items:center;gap:14px;min-height:64px;
+    padding:12px 26px 12px 14px;border:1px solid #5c5c5c;border-radius:99px;
+    position:relative;overflow:hidden;isolation:isolate;transition:border-color .35s;
+  }
+  .social-link::before{content:"";position:absolute;inset:0;background:#2626e4;border-radius:inherit;transform:translateY(102%);transition:transform .45s cubic-bezier(.19,.7,.22,1);z-index:-1}
+  .social-link:hover::before,.social-link:focus-visible::before{transform:translateY(0)}
+  .social-link:hover,.social-link:focus-visible{border-color:#2626e4}
+  .social-link .icon{flex:none;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#212121}
+  .social-link .icon svg{width:22px;height:22px;display:block}
+  .social-link .txt{display:flex;flex-direction:column;line-height:1.25}
+  .social-link .txt b{font-size:16.5px;font-weight:600;letter-spacing:.01em}
+  .social-link .txt span{font-size:14px;color:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+  .social-link.whatsapp .icon{background:#25d366;color:#fff}
+  .social-link.instagram .icon{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);color:#fff}
+  .social-link.tiktok .icon{background:#000;color:#fff}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;padding-top:44px;padding-bottom:44px;border-top:1px solid rgba(255,255,255,.09)}
+  .foot .logo{font-size:26px}
+  .foot small{color:#9a9a9a;font-size:14.5px}
+  .foot nav{display:flex;gap:10px 26px;flex-wrap:wrap}
+  .foot nav a{padding:10px 2px;color:rgba(255,255,255,.78);font-size:15.5px;display:inline-flex;align-items:center;min-height:38px}
+  .foot nav a:hover{color:#fff}
+  .foot nav a.active{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#8f92ff}
+
+  @media (min-width:761px){
+    .steps .step{padding-right:clamp(24px,3vw,48px);border-right:1px solid rgba(255,255,255,.1)}
+    .steps .step:last-child{padding-right:0;border-right:0}
+  }
+  @media (max-width:1180px){
+    .plans.many{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:1020px){
+    .features{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr;gap:48px}
+  }
+  @media (max-width:900px){
+    .nav-cta{display:none}
+  }
+  @media (max-width:760px){
+    .nav{padding-top:20px;padding-bottom:14px}
+    header.scrolled .nav{padding-top:14px;padding-bottom:10px}
+    nav.links{display:none}
+    .burger{display:none}
+    .mobile-menu{display:block;position:fixed;inset:0;z-index:49;background:#16165e;padding:150px 28px 40px;transform:translateY(-102%);transition:transform .55s cubic-bezier(.19,.7,.22,1);overflow-y:auto}
+    .mobile-menu.open{transform:translateY(0)}
+    .mobile-menu>a{display:block;font-size:34px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+    .mobile-menu>a.active{color:#8f92ff}
+    .mobile-socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .mobile-menu .mobile-socials a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 18px;border:1px solid rgba(255,255,255,.34);border-radius:99px;font-size:16px;line-height:1}
+    .mobile-socials svg{width:20px;height:20px;flex:none}
+    .intro{display:none!important}
+    .scrub .ch{color:inherit!important}
+    .hero-inner{padding:262px 18px 126px}
+    .hero h1{font-size:clamp(40px,11vw,54px)}
+    .trust-row{margin-bottom:24px;gap:10px}
+    .trust-badge{font-size:14px;padding:9px 15px}
+    .quran-badge{font-size:13px;padding:11px 17px}
+    .quran-badge .ar{font-size:20px}
+    .hashtag-badge{font-size:13px;padding:9px 17px;min-height:44px}
+    .hero-copy{margin-top:26px;font-size:17.5px}
+    .hero-actions{flex-direction:column;align-items:center;margin-top:30px}
+    .hero-actions .pill{width:min(100%,330px)}
+    .hero-meta{bottom:24px;font-size:11.5px;letter-spacing:.11em;flex-wrap:wrap;justify-content:center;row-gap:6px;text-align:center}
+    .statement p{margin-left:0}
+    .head{flex-direction:column;align-items:flex-start;padding-top:64px;padding-bottom:36px;gap:22px}
+    .pill{width:min(100%,345px)}
+    .plans{grid-template-columns:1fr}
+    .plans.many{grid-template-columns:1fr 1fr;gap:14px}
+    .plans.many .plan{padding:22px 18px}
+    .plans.many .plan h3{font-size:22px}
+    .plans.many .plan .amount{font-size:26px}
+    .plans.many .plan .badge-line{font-size:12.5px;gap:6px}
+    .more{grid-template-columns:1fr}
+    .start-actions{flex-direction:column;align-items:stretch}
+    .start-actions .pill{width:100%}
+    .faq .answer{padding-right:2px}
+    .socials{flex-direction:column;align-items:stretch;padding-top:44px;padding-bottom:44px}
+    .social-links{flex-direction:column}
+    .social-link{width:100%}
+  }
+  @media print{
+    .intro{display:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+    .trust-badge,.quran-badge,.hashtag-badge,.hero-copy,.hero-actions,.hero-meta{opacity:1!important}
+    .scrub .ch{color:inherit!important}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+    .hero h1 .line>span{transform:none}
+    .intro{display:none}
+    .trust-badge,.quran-badge,.hashtag-badge,.hero-copy,.hero-actions,.hero-meta{opacity:1}
+    .reveal{opacity:1;transform:none}
+    .scrub .ch{color:#fff}
+    .type-caret{display:none}
+  }
+
+    /* Privacy and Terms pages */
+    .legal-switch{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 clamp(54px,8vh,84px)}
+    .legal-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 24px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff;font-size:16px;font-weight:600;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
+    .legal-switch a:hover,.legal-switch a:focus-visible{border-color:rgba(143,146,255,.7);background:rgba(38,38,228,.14)}
+    .legal-switch a.active{background:#2626e4;border-color:#2626e4}
+    .legal-content{max-width:920px;padding-bottom:clamp(70px,10vh,120px)}
+    .legal-section{border-top:1px solid rgba(255,255,255,.1);padding:clamp(34px,5vh,52px) 0}
+    .legal-section:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+    .legal-section h2{margin:0 0 18px;font-size:clamp(29px,2.5vw,42px);font-weight:400;line-height:1.2;letter-spacing:-.015em}
+    .legal-section p,.legal-section li{font-size:17.5px;line-height:1.68;color:#b3b3b3}
+    .legal-section p{margin:0 0 16px;max-width:800px}
+    .legal-section p:last-child{margin-bottom:0}
+    .legal-section ul{margin:0;padding-left:22px;max-width:800px}
+    .legal-section li{margin:0 0 10px}
+    .legal-section li:last-child{margin-bottom:0}
+    .legal-section b{color:#fff;font-weight:600}
+    .legal-section a{color:#9a9cff;text-decoration:underline;text-underline-offset:4px}
+    .legal-updated{color:#9a9a9a!important;font-size:15.5px!important}
+    @media (max-width:760px){
+      .legal-switch a{flex:1 1 150px;padding-left:16px;padding-right:16px;text-align:center}
+      .legal-section p,.legal-section li{font-size:16.5px}
+    }
+
+
+    /* FAQ / Help page — grouped questions in the live site's accordion style */
+    .faq-nav{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 clamp(18px,3vh,30px)}
+    .faq-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 24px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff;font-size:16px;font-weight:600;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
+    .faq-nav a:hover,.faq-nav a:focus-visible{border-color:rgba(143,146,255,.7);background:rgba(38,38,228,.14)}
+    .faq-groups{padding-bottom:clamp(70px,10vh,120px)}
+    .faq-group{padding-top:clamp(54px,8vh,84px)}
+    .faq-group:first-child{padding-top:clamp(36px,5vh,54px)}
+    .faq-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;max-width:920px;margin-bottom:26px}
+    .faq-group-head h2{margin:0;font-size:clamp(30px,2.7vw,46px);font-weight:400;line-height:1.18;letter-spacing:-.015em}
+    .faq-group-head h2::before{content:"";display:block;width:30px;height:2px;background:#2626e4;margin-bottom:22px}
+    .faq-group-head a{display:inline-flex;align-items:center;min-height:40px;padding:8px 2px;font-size:16px;font-weight:500;color:#9a9cff;transition:color .25s}
+    .faq-group-head a:hover,.faq-group-head a:focus-visible{color:#c2c4ff}
+    .faq .answer a{color:#9a9cff;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+    .faq summary .q{min-width:0}
+    .still{border-top:1px solid rgba(255,255,255,.1);padding:clamp(80px,14vh,150px) 0 clamp(90px,14vh,150px)}
+    .still h2{margin:0;font-size:clamp(36px,3.6vw,62px);font-weight:400;line-height:1.16;letter-spacing:-.018em;max-width:760px}
+    .still p{margin:26px 0 0;font-size:17.5px;line-height:1.65;color:#b3b3b3;max-width:620px}
+    .still p b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+    .still .start-actions{margin-top:40px}
+    @media (max-width:760px){
+      .faq-nav a{flex:1 1 140px;padding-left:14px;padding-right:14px;text-align:center}
+      .faq-group-head{align-items:flex-start;flex-direction:column;gap:6px}
+      .faq summary{font-size:19px;padding:20px 2px;gap:16px}
+      .faq .answer{font-size:16.5px}
+    }
+    @media print{
+      header{display:none!important}
+      .hero{min-height:auto}
+      .hero-inner{padding:40px 20px}
+      .faq .answer{display:block}
+    }
+
+    /* About page — live site ke sections jaisay */
+    .about-copy{max-width:820px;padding-bottom:clamp(20px,3vh,36px)}
+    .about-copy p{margin:0 0 20px;font-size:clamp(20px,1.68vw,30px);line-height:1.52;color:#d6d6d6}
+    .about-copy p:last-child{margin-bottom:0}
+    .about-copy b{color:#fff;font-weight:600}
+    .about-products{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2vw,28px);padding-bottom:clamp(20px,3vh,36px)}
+    .about-products .more-card{display:flex;flex-direction:column}
+    .about-products .more-card .price{margin:auto 0 0;padding-top:24px;font-size:16.5px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;line-height:1.5}
+    .about-products .more-card .go{margin-top:10px}
+    .promise{padding-bottom:clamp(20px,3vh,36px)}
+    .first-card{background:#2626e4;border-radius:16px;padding:clamp(36px,5vw,64px);margin-bottom:clamp(20px,3vh,36px)}
+    .first-card .tags{margin:0;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+    .first-card h3{margin:20px 0 16px;font-size:clamp(30px,3vw,50px);font-weight:400;line-height:1.18;max-width:760px}
+    .first-card p{margin:0;font-size:17.5px;line-height:1.65;color:rgba(255,255,255,.9);max-width:680px}
+    .first-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;font-size:16.5px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:5px}
+    .contact-list{margin:34px 0 0;padding:0;list-style:none;max-width:620px}
+    .contact-list li{border-top:1px solid rgba(255,255,255,.1)}
+    .contact-list li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+    .contact-list a,.contact-list .plain{display:flex;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;align-items:center;min-height:56px;padding:14px 2px;font-size:17px}
+    .contact-list .k{color:#9a9a9a}
+    .contact-list .v{color:#fff;font-weight:600;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+    .contact-list a:hover .v,.contact-list a:focus-visible .v{color:#9a9cff}
+    @media (max-width:1020px){.about-products{grid-template-columns:1fr}}
+    @media (max-width:760px){.about-copy p{font-size:19px}.first-card{padding:30px 24px}}
+
+    /* News page — live site ke sections jaisay, tareekh ke saath khabron ki list */
+    .news-list{padding-bottom:clamp(20px,3vh,36px)}
+    .news-item{
+      display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);
+      gap:14px clamp(36px,5vw,90px);
+      border-top:1px solid rgba(255,255,255,.1);
+      padding:clamp(38px,6vh,60px) 0;
+    }
+    .news-item:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+    .news-when{padding-top:6px}
+    .news-when time,.news-when .when{
+      display:block;font-size:15.5px;font-weight:600;letter-spacing:.04em;
+      color:#9a9cff;font-variant-numeric:tabular-nums;line-height:1.45;
+    }
+    .news-when .tags{margin:10px 0 0;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:#9a9a9a;line-height:1.6}
+    .news-body{min-width:0}
+    .news-body h3{margin:0 0 16px;font-size:clamp(27px,2.5vw,42px);font-weight:400;line-height:1.22;letter-spacing:-.015em;max-width:760px}
+    .news-body p{margin:0;font-size:17.5px;line-height:1.68;color:#b3b3b3;max-width:720px}
+    .news-body p b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+    .news-body .go{
+      display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:8px 2px;
+      font-size:16.5px;font-weight:600;color:#9a9cff;
+      transition:transform .35s cubic-bezier(.19,.7,.22,1),color .25s;
+    }
+    .news-body .go:hover,.news-body .go:focus-visible{transform:translateX(4px);color:#c2c4ff}
+    .news-item.offer{
+      background:#2626e4;border:0;border-radius:16px;
+      padding:clamp(36px,5vw,60px);margin-top:clamp(30px,5vh,48px);
+    }
+    .news-item.offer .news-when .when{color:rgba(255,255,255,.85)}
+    .news-item.offer .news-when .tags{color:rgba(255,255,255,.72)}
+    .news-item.offer .news-body p{color:rgba(255,255,255,.9)}
+    .news-item.offer .news-body p b{color:#fff}
+    .news-item.offer .news-body .go{color:#fff;text-decoration:underline;text-underline-offset:5px}
+    .news-item.offer .news-body .go:hover,.news-item.offer .news-body .go:focus-visible{color:#fff}
+    @media (max-width:760px){
+      .news-item{grid-template-columns:1fr;gap:12px;padding:34px 0}
+      .news-when{padding-top:0;display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+      .news-when .tags{margin:0}
+      .news-body p{font-size:16.5px}
+      .news-item.offer{padding:30px 24px}
+    }
+</style>
+</head>
+<body>
+<div class="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-logo"><img src="logo-mark-navy.png" alt="" /></div>
+    <div class="intro-trust">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+      Trusted Asad Tech Platform
+    </div>
+    <div class="intro-line"><span></span></div>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="index.html" aria-label="Asad Tech — home"><img src="logo-mark-navy.png" alt="Asad Tech logo" /><span>Asad Tech</span></a>
+    <nav class="links" aria-label="Products">
+      <a href="aurabill.html">AuraBill</a>
+      <a href="auragallery.html">AuraGallery</a>
+      <a href="asad-tools.html">Asad Tools</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/923039929254" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="product-tabs" aria-label="Product pages">
+    <a href="aurabill.html">AuraBill</a>
+    <a href="auragallery.html">AuraGallery</a>
+    <a href="asad-tools.html">Asad Tools</a>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
+  <a href="aurabill.html">AuraBill</a>
+  <a href="auragallery.html">AuraGallery</a>
+  <a href="asad-tools.html">Asad Tools</a>
+  <div class="mobile-socials">
+    <a href="https://wa.me/923039929254" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp — 0303 9929254">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://www.instagram.com/asadtech.officail?fqnt=MW1xYWZ0b2JwZGlueQ==" target="_blank" rel="noopener" aria-label="Asad Tech's official Instagram account — @asadtech.officail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+  </div>
+</div>
+<main id="top">
+<div class="page on" id="page-news">
+  <div class="hero">
+    <div class="blobs" aria-hidden="true">
+      <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+        <rect width="1920" height="1080" fill="#212121"/>
+        <g class="par" data-depth="6"><path class="blob b5" fill="#12123e" d="M-80,-80 H2000 V780 C1860,920 1710,975 1580,890 C1450,805 1470,680 1310,670 C1150,660 1090,930 910,940 C730,950 670,730 510,720 C350,710 290,970 130,980 C20,987 -40,915 -80,920 Z"/></g>
+        <g class="par" data-depth="12"><path class="blob b4" fill="#18186a" d="M-80,-80 H2000 V650 C1900,800 1760,860 1630,770 C1500,680 1520,540 1360,530 C1200,520 1140,790 960,800 C780,810 720,590 560,580 C400,570 340,830 180,840 C60,848 -20,770 -80,780 Z"/></g>
+        <g class="par" data-depth="19"><path class="blob b3" fill="#1c1c96" d="M-80,-80 H2000 V520 C1860,650 1700,700 1570,610 C1440,520 1460,390 1300,380 C1140,370 1080,640 900,650 C720,660 660,440 500,430 C340,420 300,680 140,690 C30,697 -30,620 -80,630 Z"/></g>
+        <g class="par" data-depth="27"><path class="blob b2" fill="#2121c2" d="M-80,-80 H2000 V330 C1880,500 1720,540 1600,460 C1480,380 1500,240 1350,230 C1190,220 1130,470 970,480 C810,490 760,280 600,270 C440,260 380,520 220,530 C90,538 0,450 -80,470 Z"/></g>
+        <g class="par" data-depth="36"><path class="blob b1" fill="#2626e4" d="M-80,-80 H2000 V160 C1900,300 1750,360 1620,300 C1500,245 1480,120 1330,110 C1180,100 1120,260 980,270 C840,280 800,110 650,95 C500,80 430,300 280,320 C150,337 40,250 -80,270 Z"/></g>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="trust-row">
+        <span class="quran-badge">
+          <span class="ar" lang="ar" dir="rtl">ٱلْحَمْدُ لِلَّٰهِ</span>
+          Alhamdulillah
+        </span>
+        <div class="trust-badge">
+          <span class="shield" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+          </span>
+          Trusted Asad Tech Platform
+        </div>
+        <span class="hashtag-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.87 6.48.94-4.69 4.57 1.11 6.45L12 17.38l-5.8 3.05 1.11-6.45L2.62 9.41l6.48-.94L12 2.6Z"/></svg>
+          #TRUSTED
+        </span>
+      </div>
+      <h1><span class="line"><span>News &amp; Updates</span></span></h1>
+      <p class="hero-copy">What is new at Asad Tech — our website and products, in plain words.</p>
+      <div class="hero-actions">
+        <a class="pill primary" href="#latest" data-scroll="latest">See the latest news</a>
+        <a class="pill" href="https://wa.me/923039929254" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+    </div>
+    <div class="wrap hero-meta">
+      <span>Lahore, Pakistan &middot; Billing &middot; Websites &middot; Cloud</span>
+      <a href="#latest" data-scroll="latest">Scroll <span class="arr" aria-hidden="true">&darr;</span></a>
+    </div>
+  </div>
+
+  <section class="statement">
+    <div class="wrap">
+      <p class="scrub">Real updates only — what changed, when it changed, and what it means for you.</p>
+    </div>
+  </section>
+
+  <section id="latest">
+    <div class="wrap">
+      <div class="head">
+        <h2>The latest from Asad Tech</h2>
+        <p class="sub">Newest first. Tap any link to see the product or page for yourself.</p>
+      </div>
+      <div class="news-list">
+
+        <article class="news-item reveal">
+          <div class="news-when">
+            <time datetime="2026-12-13">13 December 2026</time>
+            <p class="tags">Website</p>
+          </div>
+          <div class="news-body">
+            <h3>Our website has a new home and new pages</h3>
+            <p>The Asad Tech website is now at <b>asadtech.vercel.app</b>, with full English wording on every page. There are new product pages for AuraBill, AuraGallery and Asad Tools, plus Privacy Policy, Terms of Service, FAQ and About.</p>
+            <a class="go" href="index.html">Visit the website &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-item reveal">
+          <div class="news-when">
+            <time datetime="2026-12-07">7 December 2026</time>
+            <p class="tags">AuraBill</p>
+          </div>
+          <div class="news-body">
+            <h3>AuraBill: low-stock slip on WhatsApp and clearer device plans</h3>
+            <p>AuraBill now makes a low-stock slip (parcha) you can share on WhatsApp, so you know what to order before stock runs out. Device plans are clear: plans up to <b>Rs 3,000</b> include <b>1 PC + 1 mobile</b>, plans above Rs 3,000 include <b>4 devices</b>, and an extra device is <b>Rs 300/month</b>. AuraBill supports up to <b>5,000 items</b> per shop.</p>
+            <a class="go" href="aurabill.html">See AuraBill &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-item reveal">
+          <div class="news-when">
+            <time datetime="2026-12-03">3 December 2026</time>
+            <p class="tags">AuraGallery</p>
+          </div>
+          <div class="news-body">
+            <h3>Verified badge on AuraGallery</h3>
+            <p>Paid AuraGallery plans — <b>Lite and above</b> — now show a navy verified badge, so customers know their account is protected. Mini and free trial plans do not include the badge.</p>
+            <a class="go" href="auragallery.html">See AuraGallery &rarr;</a>
+          </div>
+        </article>
+
+        <article class="news-item offer reveal">
+          <div class="news-when">
+            <span class="when">2026</span>
+            <p class="tags">Referral offer</p>
+          </div>
+          <div class="news-body">
+            <h3>Bring a friend, get AuraGallery Mini free</h3>
+            <p>Refer a friend and get <b>one month of AuraGallery Mini (15GB) free</b>. Message us on WhatsApp for the details and to order.</p>
+            <a class="go" href="https://wa.me/923039929254" target="_blank" rel="noopener">Ask on WhatsApp &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="still" id="contact">
+    <div class="wrap">
+      <h2>Questions about any update?</h2>
+      <p>Message us on WhatsApp at <b>03039929254</b> and you will get a fast reply — prices, free trials, or help with your account.</p>
+      <div class="start-actions">
+        <a class="pill primary" href="https://wa.me/923039929254" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="pill" href="faq.html">Read the FAQ</a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>
+  <div class="wrap socials">
+    <p>Contact us on WhatsApp, or follow Asad Tech on Instagram and TikTok.</p>
+    <div class="social-links">
+      <a class="social-link whatsapp" href="https://wa.me/923039929254" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp — 0303 9929254">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </span>
+        <span class="txt"><b>Contact on WhatsApp</b><span>0303 9929254</span></span>
+      </a>
+      <a class="social-link instagram" href="https://www.instagram.com/asadtech.officail?fqnt=MW1xYWZ0b2JwZGlueQ==" target="_blank" rel="noopener" aria-label="Asad Tech's official Instagram account — @asadtech.officail">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="txt"><b>Instagram</b><span>@asadtech.officail</span></span>
+      </a>
+      <a class="social-link tiktok" href="https://www.tiktok.com/@asadtechofficail" target="_blank" rel="noopener" aria-label="Asad Tech's official TikTok account — @asadtechofficail">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+        </span>
+        <span class="txt"><b>TikTok</b><span>@asadtechofficail</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <a class="logo" href="index.html"><img src="logo-mark-navy.png" alt="Asad Tech logo" /><span>Asad Tech</span></a>
+    <small>&copy; 2026 Asad Tech &middot; Technology for Everyone &middot; Pakistan &middot; WhatsApp 0303 9929254</small>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="aurabill.html">AuraBill</a>
+      <a href="auragallery.html">AuraGallery</a>
+      <a href="asad-tools.html">Asad Tools</a>
+      <a href="about.html">About</a>
+      <a href="news.html" class="active" aria-current="page">News</a>
+      <a href="faq.html">FAQ / Help</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="#top" id="backTop">Back to top &uarr;</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* header background on scroll */
+  var header = document.getElementById("siteHeader");
+  function onScrollHeader(){
+    if (window.scrollY > 60) header.classList.add("scrolled");
+    else header.classList.remove("scrolled");
+  }
+  window.addEventListener("scroll", onScrollHeader, {passive:true});
+  onScrollHeader();
+
+  /* mobile menu */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) { menu.removeAttribute("inert"); menu.setAttribute("aria-hidden", "false"); }
+    else { menu.setAttribute("inert", ""); menu.setAttribute("aria-hidden", "true"); }
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && menu.classList.contains("open")) { setMenu(false); burger.focus(); }
+  });
+
+  /* reveal on scroll */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  function revealVisible(){
+    var vh = window.innerHeight;
+    revealEls.forEach(function(el){
+      if (el.classList.contains("in")) return;
+      var r = el.getBoundingClientRect();
+      if (r.width && r.top < vh * 0.94 && r.bottom > 0) el.classList.add("in");
+    });
+  }
+  if (reduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add("in"); revealObserver.unobserve(entry.target); }
+      });
+    }, {threshold: 0.08});
+    revealEls.forEach(function(el){ revealObserver.observe(el); });
+    window.addEventListener("scroll", revealVisible, {passive:true});
+    window.addEventListener("resize", revealVisible);
+    window.addEventListener("load", revealVisible);
+  }
+
+  /* statement scrub */
+  var scrubEls = Array.prototype.slice.call(document.querySelectorAll(".scrub"));
+  scrubEls.forEach(function(el){
+    var text = el.textContent.trim();
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    text.split(" ").forEach(function(word, wi, words){
+      var w = document.createElement("span");
+      w.className = "w"; w.setAttribute("aria-hidden", "true");
+      word.split("").forEach(function(c){
+        var s = document.createElement("span");
+        s.className = "ch"; s.textContent = c;
+        w.appendChild(s);
+      });
+      el.appendChild(w);
+      if (wi < words.length - 1) el.appendChild(document.createTextNode(" "));
+    });
+    el._chars = Array.prototype.slice.call(el.querySelectorAll(".ch"));
+  });
+  function scrub(){
+    if (reduced) return;
+    var vh = window.innerHeight;
+    scrubEls.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (!r.width) return;
+      var p = (vh * 0.92 - r.top) / (vh * 0.55 + r.height);
+      p = Math.max(0, Math.min(1, p));
+      var n = Math.round(el._chars.length * p);
+      el._chars.forEach(function(c, i){ c.style.color = i < n ? "#fff" : ""; });
+    });
+  }
+  var scrubQueued = false;
+  function requestScrub(){
+    if (scrubQueued) return;
+    scrubQueued = true;
+    requestAnimationFrame(function(){ scrubQueued = false; scrub(); });
+  }
+  window.addEventListener("scroll", requestScrub, {passive:true});
+  window.addEventListener("resize", requestScrub);
+
+  /* hero blob parallax (mouse) */
+  if (!reduced && window.matchMedia("(pointer: fine)").matches){
+    document.querySelectorAll(".hero").forEach(function(hero){
+      var layers = Array.prototype.slice.call(hero.querySelectorAll(".par"));
+      var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+      function loop(){
+        cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        layers.forEach(function(g){
+          var d = parseFloat(g.getAttribute("data-depth")) || 10;
+          g.style.transform = "translate(" + (cx * d) + "px," + (cy * d * 0.6) + "px)";
+        });
+        if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(loop);
+        else running = false;
+      }
+      hero.addEventListener("mousemove", function(ev){
+        var r = hero.getBoundingClientRect();
+        tx = (ev.clientX - r.left) / r.width - 0.5;
+        ty = (ev.clientY - r.top) / r.height - 0.5;
+        if (!running) { running = true; requestAnimationFrame(loop); }
+      });
+    });
+  }
+
+  /* hero typing */
+  var typeTimers = [];
+  function clearTyping(){ typeTimers.forEach(clearInterval); typeTimers = []; }
+  function typeInto(el, text, speed, done){
+    el.textContent = "";
+    var caret = document.createElement("span");
+    caret.className = "type-caret"; caret.setAttribute("aria-hidden", "true");
+    el.appendChild(caret);
+    var i = 0;
+    var timer = setInterval(function(){
+      i++;
+      el.textContent = text.slice(0, i);
+      if (i < text.length) el.appendChild(caret);
+      else { clearInterval(timer); if (done) done(); }
+    }, speed);
+    typeTimers.push(timer);
+  }
+  function typeHero(pageEl, firstLoad){
+    var h1 = pageEl.querySelector(".hero h1");
+    var line = pageEl.querySelector(".hero h1 .line > span");
+    var copy = pageEl.querySelector(".hero-copy");
+    if (!line._full) line._full = line.textContent.trim();
+    if (!copy._full) copy._full = copy.textContent.trim();
+    if (reduced) { line.textContent = line._full; copy.textContent = copy._full; return; }
+    clearTyping();
+    h1.classList.add("typing");
+    copy.classList.add("typing");
+    line.textContent = "";
+    copy.textContent = "";
+    var delay = firstLoad && window.innerWidth > 760 ? 900 : 120;
+    setTimeout(function(){
+      typeInto(line, line._full, 46, function(){
+        typeInto(copy, copy._full, 11, null);
+      });
+    }, delay);
+  }
+
+  typeHero(document.querySelector(".page"), true);
+  document.querySelectorAll("[data-scroll]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      var t = document.getElementById(a.getAttribute("data-scroll"));
+      if (t) t.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    });
+  });
+  document.getElementById("backTop").addEventListener("click", function(ev){
+    ev.preventDefault();
+    window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+  });
+})();
+</script>
+</body>
+</html>
