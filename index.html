@@ -479,6 +479,24 @@
   .mobile-menu{padding-top:168px}
 }
 
+
+/* Mobile fix 20 Dec 2026 — design waisa hi, sirf phone par pura aur saaf */
+@media (max-width:760px){
+  .mobile-menu{overflow-y:auto;visibility:hidden;transition:transform .55s cubic-bezier(.19,.7,.22,1),visibility 0s .55s}
+  .mobile-menu.open{visibility:visible;transition:transform .55s cubic-bezier(.19,.7,.22,1)}
+  .wrap.nav{padding-left:16px;padding-right:16px}
+  .logo{font-size:23px;gap:8px;min-width:0}
+  .logo img{height:32px;width:32px;flex:none}
+  .product-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 16px 14px}
+  .product-tabs a{min-height:46px;padding:9px 8px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+  .hero-inner{padding-top:252px}
+  section[id]{scroll-margin-top:252px}
+  .mobile-menu{padding-top:210px}
+}
+@media (max-width:380px){
+  .logo{font-size:20px}
+  .product-tabs a{font-size:13px}
+}
 </style>
 </head>
 <body>
